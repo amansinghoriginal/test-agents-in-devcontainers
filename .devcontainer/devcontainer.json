@@ -1,0 +1,13 @@
+{
+  "name": "Test Agents Inside DevContainers",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "runArgs": [
+    "--privileged",
+    "--init",
+    "--ipc=host"
+  ],
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "npm install -g @github/copilot @google/gemini-cli && npx playwright install --with-deps chromium"
+}
